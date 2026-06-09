@@ -71,6 +71,27 @@ nav{position:fixed;top:88px;left:0;right:0;z-index:200;background:rgba(27,45,79,
 .h-scroll span::after{content:'';position:absolute;width:4px;height:4px;background:var(--gold-l);border-radius:50%;left:50%;transform:translateX(-50%);top:5px;animation:sdot 1.5s ease infinite}
 @keyframes sdot{0%{top:5px;opacity:1}100%{top:22px;opacity:0}}
 @keyframes fup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.h-access-btn{display:inline-flex;align-items:center;gap:.55rem;background:transparent;border:1.5px solid rgba(196,154,42,.6);color:var(--gold-l);padding:.6rem 1.5rem;border-radius:100px;font-size:.82rem;font-family:Georgia,serif;letter-spacing:.08em;cursor:pointer;transition:all .25s;margin-top:1.5rem;opacity:0;animation:fup .8s ease forwards 1.5s}
+.h-access-btn:hover{background:rgba(196,154,42,.15);border-color:var(--gold-l);color:#fff}
+.h-access-btn svg{width:14px;height:14px;fill:currentColor;flex-shrink:0}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:500;background:rgba(10,18,35,.75);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:var(--white);border-radius:16px;padding:2.5rem;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(10,18,35,.4);transform:translateY(20px) scale(.97);transition:transform .25s;position:relative}
+.modal-overlay.open .modal-box{transform:none}
+.modal-close{position:absolute;top:.9rem;right:1rem;background:none;border:none;font-size:1.3rem;color:var(--text-m);cursor:pointer;line-height:1;padding:.2rem .4rem;border-radius:4px;transition:color .15s}
+.modal-close:hover{color:var(--navy)}
+.modal-icon{width:3rem;height:3rem;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-size:1.3rem}
+.modal-title{text-align:center;font-size:1.15rem;color:var(--navy);margin-bottom:.4rem}
+.modal-sub{text-align:center;font-size:.82rem;color:var(--text-m);margin-bottom:1.5rem;line-height:1.6}
+.modal-input{width:100%;border:1.5px solid var(--cream-d);border-radius:8px;padding:.75rem 1rem;font-size:1rem;font-family:Georgia,serif;color:var(--text);background:var(--cream);letter-spacing:.12em;text-align:center;outline:none;transition:border .2s}
+.modal-input:focus{border-color:var(--gold)}
+.modal-input.err{border-color:#c0392b;animation:shake .3s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.modal-err{color:#c0392b;font-size:.8rem;text-align:center;margin-top:.5rem;min-height:1.1rem}
+.modal-btn{width:100%;margin-top:1rem;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:.85rem;font-size:.88rem;font-family:Georgia,serif;letter-spacing:.06em;cursor:pointer;transition:background .2s}
+.modal-btn:hover{background:var(--navy-l)}
 
 /* SECTIONS */
 .section{padding:5rem 1.5rem}
@@ -499,9 +520,26 @@ footer p{margin:.3rem 0}
       <span class="h-badge">✦ Biblia ilustrada</span>
       <span class="h-badge">📚 Lección ES Primarios</span>
     </div>
+    <button class="h-access-btn" onclick="openAccessModal()">
+      <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+      Acceso para investigadores
+    </button>
   </div>
   <div class="h-scroll"><span></span></div>
 </section>
+
+<!-- MODAL ACCESO -->
+<div class="modal-overlay" id="accessModal" onclick="handleModalOverlayClick(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeAccessModal()" aria-label="Cerrar">×</button>
+    <div class="modal-icon">🔐</div>
+    <h2 class="modal-title">Acceso restringido</h2>
+    <p class="modal-sub">Ingrese el código de acceso para ver el instrumento de investigación.</p>
+    <input class="modal-input" id="accessCode" type="password" placeholder="Código de acceso" maxlength="20" autocomplete="off" onkeydown="if(event.key==='Enter')checkAccessCode()">
+    <p class="modal-err" id="accessErr"></p>
+    <button class="modal-btn" onclick="checkAccessCode()">Ingresar</button>
+  </div>
+</div>
 
 <!-- 1. FUNDAMENTACIÓN -->
 <section id="fundamentacion" class="section">
@@ -1715,6 +1753,34 @@ document.querySelectorAll('.acc-head').forEach(head=>{
 document.querySelector('.h-scroll').addEventListener('click',()=>{
   document.getElementById('fundamentacion').scrollIntoView({behavior:'smooth'});
 });
+
+// Access modal
+function openAccessModal(){
+  document.getElementById('accessModal').classList.add('open');
+  setTimeout(()=>document.getElementById('accessCode').focus(),100);
+}
+function closeAccessModal(){
+  document.getElementById('accessModal').classList.remove('open');
+  document.getElementById('accessCode').value='';
+  document.getElementById('accessErr').textContent='';
+  document.getElementById('accessCode').classList.remove('err');
+}
+function handleModalOverlayClick(e){
+  if(e.target===document.getElementById('accessModal')) closeAccessModal();
+}
+function checkAccessCode(){
+  const val=document.getElementById('accessCode').value.trim().toUpperCase();
+  const inp=document.getElementById('accessCode');
+  const err=document.getElementById('accessErr');
+  if(val==='TCEC2025'){
+    window.location.href='entrevista.html';
+  } else {
+    inp.classList.add('err');
+    err.textContent='Código incorrecto. Intente nuevamente.';
+    setTimeout(()=>inp.classList.remove('err'),400);
+  }
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeAccessModal(); });
 </script>
 </body>
 </html>

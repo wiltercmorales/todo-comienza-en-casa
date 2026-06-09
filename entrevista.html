@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrevista Semiestructurada a Padres — Todo comienza en casa</title>
+<style>
+:root {
+  --navy: #1b2d4f;
+  --navy-l: #2a4270;
+  --gold: #c49a2a;
+  --gold-l: #e8b84b;
+  --gold-p: #f5e8c4;
+  --cream: #fdf8ef;
+  --cream-d: #ecdfc8;
+  --green: #3d6b4a;
+  --green-l: #5a8f6a;
+  --green-p: #e4f0e8;
+  --coral: #c4724a;
+  --red-p: #fdecea;
+  --text: #1a1506;
+  --text-l: #4a3f2a;
+  --text-m: #7a6a4a;
+  --white: #fefdf9;
+  --sh: 0 4px 24px rgba(27,45,79,.12);
+  --sh-g: 0 4px 24px rgba(196,154,42,.2);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:128px}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--cream);color:var(--text);line-height:1.7;width:100%;max-width:100%}
+
+/* TOP HEADER */
+.top-header{position:fixed;top:0;left:0;right:0;z-index:201;background:#fff;border-bottom:1px solid rgba(0,0,0,.07);height:64px;display:flex;align-items:center}
+.hdr-inner{display:flex;align-items:center;padding:0 1.5rem;width:100%;gap:1rem}
+.hdr-back{color:var(--navy);text-decoration:none;font-size:.82rem;letter-spacing:.04em;white-space:nowrap;padding:.3rem .7rem;border:1px solid rgba(27,45,79,.25);border-radius:6px;transition:all .2s;display:flex;align-items:center;gap:.35rem}
+.hdr-back:hover{background:var(--navy);color:#fff}
+.hdr-logos{display:flex;align-items:center;gap:1.5rem;flex:1;justify-content:center}
+.logo-placeholder{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-m);border:1px solid var(--cream-d);border-radius:4px;padding:.25rem .6rem;background:var(--cream)}
+.hdr-print{background:var(--navy);color:#fff;border:none;border-radius:6px;padding:.35rem .85rem;font-size:.8rem;font-family:Georgia,serif;cursor:pointer;letter-spacing:.04em;transition:background .2s}
+.hdr-print:hover{background:var(--navy-l)}
+
+/* NAV */
+nav{position:fixed;top:64px;left:0;right:0;z-index:200;background:rgba(27,45,79,.97);backdrop-filter:blur(12px)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;height:52px;padding:0 1.5rem;overflow-x:auto}
+.nav-links{display:flex;gap:.05rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,.75);text-decoration:none;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .5rem;border-radius:4px;transition:all .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--gold-l);background:rgba(255,255,255,.1)}
+
+/* HERO */
+#hero-e{min-height:38vh;background:var(--navy);display:flex;align-items:center;justify-content:center;padding:116px 1.5rem 3rem;position:relative;overflow:hidden}
+.he-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(196,154,42,.13) 0%,transparent 70%),radial-gradient(ellipse 50% 70% at 10% 80%,rgba(61,107,74,.18) 0%,transparent 60%)}
+.he-content{position:relative;z-index:2;text-align:center;max-width:760px}
+.he-tag{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-l);margin-bottom:1rem}
+.he-title{font-size:clamp(1.9rem,5vw,3.2rem);color:var(--white);line-height:1.1;margin-bottom:.9rem}
+.he-title em{color:var(--gold-l);font-style:italic}
+.he-sub{font-size:.92rem;color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:1.25rem}
+.he-badges{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+.he-badge{background:rgba(255,255,255,.08);border:1px solid rgba(196,154,42,.35);color:rgba(255,255,255,.85);padding:.35rem .9rem;border-radius:100px;font-size:.73rem;letter-spacing:.04em}
+
+/* SECTIONS */
+.section{padding:4rem 1.5rem}
+.section-alt{background:#fff}
+.container{max-width:1080px;margin:0 auto}
+.s-tag{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.s-title{font-size:clamp(1.5rem,3.5vw,2.2rem);color:var(--navy);line-height:1.2;margin-bottom:1rem}
+.s-intro{font-size:1rem;color:var(--text-l);max-width:680px;line-height:1.85}
+.s-num{display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;background:var(--gold);color:#fff;border-radius:50%;font-size:.8rem;font-weight:bold;margin-right:.6rem;flex-shrink:0}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.vis{opacity:1;transform:none}
+
+/* GUIDE CARD */
+.guide-card{background:#fff;border:1px solid var(--cream-d);border-radius:12px;box-shadow:var(--sh);padding:2rem;margin-top:1.5rem}
+.guide-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-top:1.25rem}
+.guide-item{background:var(--cream);border-left:3px solid var(--gold);padding:.85rem 1rem;border-radius:0 8px 8px 0;font-size:.9rem;color:var(--text-l)}
+.guide-item strong{display:block;color:var(--navy);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.3rem}
+
+/* SCRIPT BOX */
+.script-box{background:var(--navy);color:var(--white);border-radius:12px;padding:2.5rem 2rem;margin-top:1.5rem;position:relative}
+.script-box::before{content:'\201C';position:absolute;top:.5rem;left:1.25rem;font-size:5rem;color:var(--gold);opacity:.35;line-height:1;font-family:Georgia,serif}
+.script-text{font-size:1.05rem;line-height:1.85;font-style:italic;color:rgba(255,255,255,.9);position:relative;z-index:1;padding-left:1rem}
+.script-permission{margin-top:1.25rem;display:flex;gap:1rem;flex-wrap:wrap}
+.script-perm-item{background:rgba(255,255,255,.1);border:1px solid rgba(196,154,42,.3);border-radius:8px;padding:.7rem 1rem;font-size:.85rem;color:rgba(255,255,255,.8);flex:1;min-width:200px}
+.script-perm-item strong{display:block;color:var(--gold-l);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.3rem}
+
+/* DATOS GRID */
+.datos-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.dato-field{background:#fff;border:1px solid var(--cream-d);border-radius:10px;padding:1rem 1.25rem;box-shadow:0 2px 8px rgba(27,45,79,.06)}
+.dato-field label{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.dato-line{border:none;border-bottom:1.5px dashed var(--cream-d);width:100%;background:transparent;height:1.6rem;font-size:.9rem;color:var(--text-m)}
+.dato-options{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.4rem}
+.dato-opt{background:var(--cream);border:1px solid var(--cream-d);border-radius:100px;padding:.2rem .7rem;font-size:.82rem;color:var(--text-l)}
+.dato-opt.wide{width:100%}
+
+/* RULES GRID */
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem}
+.rules-do,.rules-dont{border-radius:12px;padding:1.5rem;border-top:4px solid}
+.rules-do{background:var(--green-p);border-color:var(--green)}
+.rules-dont{background:var(--red-p);border-color:#c0392b}
+.rules-head{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem}
+.rules-do .rules-head{color:var(--green)}
+.rules-dont .rules-head{color:#c0392b}
+.rules-list{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.rules-list li{font-size:.88rem;color:var(--text-l);padding-left:1.25rem;position:relative}
+.rules-list li::before{position:absolute;left:0}
+.rules-do .rules-list li::before{content:'✓';color:var(--green)}
+.rules-dont .rules-list li::before{content:'✗';color:#c0392b}
+
+/* PHRASES GRID */
+.phrases-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.ph-box-ok,.ph-box-no{border-radius:10px;padding:1rem 1.25rem}
+.ph-box-ok{background:var(--green-p);border-left:3px solid var(--green)}
+.ph-box-no{background:var(--red-p);border-left:3px solid #c0392b}
+.ph-box-head{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.6rem}
+.ph-box-ok .ph-box-head{color:var(--green)}
+.ph-box-no .ph-box-head{color:#c0392b}
+.ph-list{list-style:none;display:flex;flex-direction:column;gap:.3rem}
+.ph-list li{font-size:.85rem;color:var(--text-l);font-style:italic;padding:.15rem 0}
+
+/* DIM ACCORDION */
+.dim-acc{display:flex;flex-direction:column;gap:.75rem;margin-top:1.5rem}
+.dim-item{border:1px solid var(--cream-d);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 12px rgba(27,45,79,.07);transition:box-shadow .2s}
+.dim-item:hover{box-shadow:0 4px 20px rgba(27,45,79,.13)}
+.dim-head{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.5rem;cursor:pointer;user-select:none;background:#fff;transition:background .15s}
+.dim-item.open .dim-head{background:var(--navy);color:#fff}
+.dim-num{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--gold-p);color:var(--gold);font-size:.8rem;font-weight:bold;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;border:1px solid var(--gold)}
+.dim-item.open .dim-num{background:var(--gold);color:#fff;border-color:var(--gold)}
+.dim-title{flex:1;font-size:1rem;color:var(--navy);font-weight:normal;transition:color .2s}
+.dim-item.open .dim-title{color:#fff}
+.dim-count{font-size:.72rem;letter-spacing:.1em;color:var(--text-m);margin-right:.5rem;transition:color .2s}
+.dim-item.open .dim-count{color:rgba(255,255,255,.6)}
+.dim-tog{width:1.6rem;height:1.6rem;border-radius:50%;border:1.5px solid rgba(27,45,79,.2);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--text-m);transition:all .25s;flex-shrink:0}
+.dim-item.open .dim-tog{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:#fff;transform:rotate(180deg)}
+.dim-body{display:none;padding:0 1.5rem 1.5rem}
+.dim-item.open .dim-body{display:block}
+.dim-intro{font-size:.88rem;color:var(--text-m);font-style:italic;margin:1rem 0;padding:0 .25rem}
+
+/* QUESTION CARDS */
+.q-list{display:flex;flex-direction:column;gap:1rem}
+.q-card{border-radius:10px;overflow:hidden;border:1px solid var(--cream-d)}
+.q-head{background:var(--navy);padding:.9rem 1.25rem;display:flex;align-items:flex-start;gap:.85rem}
+.q-num{background:var(--gold);color:#fff;border-radius:50%;width:1.8rem;height:1.8rem;font-size:.75rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem}
+.q-text{font-size:.97rem;color:#fff;line-height:1.6}
+.q-body{background:var(--cream);padding:1rem 1.25rem}
+.q-body-label{font-size:.67rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.q-reps{list-style:none;display:flex;flex-direction:column;gap:.2rem}
+.q-reps li{font-size:.85rem;color:var(--text-l);padding-left:1.1rem;position:relative}
+.q-reps li::before{content:'→';position:absolute;left:0;color:var(--gold);font-size:.78rem}
+
+/* FINAL QUESTION */
+.pullquote-final{background:var(--navy);color:#fff;border-radius:12px;padding:2.5rem 2.5rem 2.5rem 4rem;position:relative;margin-top:1.5rem}
+.pullquote-final::before{content:'\2754';position:absolute;top:1.5rem;left:1.5rem;font-size:2rem;opacity:.5}
+.pullquote-final p{font-size:1.1rem;font-style:italic;line-height:1.8;color:rgba(255,255,255,.9)}
+
+/* REGISTRO */
+.registro-card{background:#fff;border:1px solid var(--cream-d);border-radius:12px;padding:2rem;margin-top:1.5rem;box-shadow:var(--sh)}
+.registro-card h3{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem}
+.reg-fields{display:flex;flex-direction:column;gap:1rem}
+.reg-field{border:1.5px dashed var(--cream-d);border-radius:8px;padding:1rem 1.25rem}
+.reg-field label{display:block;font-size:.75rem;color:var(--navy);margin-bottom:.5rem;font-style:italic}
+.reg-line{width:100%;height:2.5rem;background:transparent;border:none;border-bottom:1px dashed var(--cream-d)}
+
+/* EJES */
+.ejes-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-top:1.5rem}
+.eje-item{background:#fff;border:1px solid var(--cream-d);border-radius:10px;padding:.9rem 1.1rem;display:flex;align-items:flex-start;gap:.75rem;box-shadow:0 2px 8px rgba(27,45,79,.06)}
+.eje-n{width:1.8rem;height:1.8rem;border-radius:50%;background:var(--gold);color:#fff;font-size:.75rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.eje-text{font-size:.88rem;color:var(--text-l);line-height:1.5}
+
+/* CALIDAD */
+.cal-list{display:flex;flex-direction:column;gap:.6rem;margin-top:1.5rem}
+.cal-item{background:#fff;border:1px solid var(--cream-d);border-radius:10px;padding:.9rem 1.25rem;display:flex;align-items:flex-start;gap:.85rem;box-shadow:0 2px 8px rgba(27,45,79,.06)}
+.cal-n{width:1.8rem;height:1.8rem;border-radius:50%;background:var(--navy);color:#fff;font-size:.75rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cal-text{font-size:.9rem;color:var(--text-l);line-height:1.5}
+
+/* ENFASIS */
+.enfasis-box{background:var(--navy);border-radius:16px;padding:2.5rem;margin-top:1.5rem;box-shadow:0 8px 40px rgba(27,45,79,.25)}
+.enfasis-box h3{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.enfasis-lead{font-size:1.05rem;color:rgba(255,255,255,.85);line-height:1.7;margin-bottom:1.5rem;font-style:italic}
+.enfasis-items{display:flex;flex-direction:column;gap:.6rem}
+.enfasis-item{display:flex;align-items:flex-start;gap:.75rem;color:rgba(255,255,255,.8);font-size:.9rem;line-height:1.55}
+.enfasis-item::before{content:'·';color:var(--gold-l);font-size:1.4rem;line-height:1;flex-shrink:0}
+.enfasis-footer{margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.15);font-size:.85rem;color:rgba(255,255,255,.6);font-style:italic}
+
+/* INTERVIEW INTRO */
+.interview-intro{background:var(--gold-p);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:1rem 1.25rem;margin-bottom:1.25rem}
+.interview-intro p{font-size:.88rem;color:var(--text-l);font-style:italic}
+
+/* FOOTER */
+footer{background:var(--navy);color:rgba(255,255,255,.55);text-align:center;padding:2rem 1.5rem;font-size:.78rem;letter-spacing:.05em}
+footer a{color:var(--gold-l);text-decoration:none}
+
+/* PRINT */
+@media print {
+  .top-header,.nav,footer{display:none!important}
+  html,body{background:white!important;scroll-padding-top:0}
+  .section{padding:1.5rem 0;page-break-inside:avoid}
+  .dim-body{display:block!important}
+  .dim-head{background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .dim-item{break-inside:avoid;page-break-before:auto}
+  .dim-acc > .dim-item{page-break-before:always}
+  .dim-acc > .dim-item:first-child{page-break-before:avoid}
+  .reveal{opacity:1!important;transform:none!important}
+  .q-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .script-box,.enfasis-box{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hdr-print{display:none!important}
+  body{font-size:12px}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  html{scroll-padding-top:116px}
+  .top-header{height:56px}
+  nav{top:56px}
+  #hero-e{padding-top:108px}
+  .guide-row{grid-template-columns:1fr}
+  .rules-grid,.phrases-grid,.datos-grid,.ejes-grid{grid-template-columns:1fr}
+  .dim-head{padding:.9rem 1rem}
+  .q-head{padding:.75rem 1rem}
+  .q-body{padding:.75rem 1rem}
+  .section{padding:2.5rem 1rem}
+}
+@media(max-width:480px){
+  .he-title{font-size:1.7rem}
+  .dim-title{font-size:.9rem}
+  .q-text{font-size:.88rem}
+  .script-text{font-size:.92rem}
+  .enfasis-box{padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP HEADER -->
+<header class="top-header">
+  <div class="hdr-inner">
+    <a href="index.html" class="hdr-back">← Volver</a>
+    <div class="hdr-logos">
+      <span class="logo-placeholder">UPeU</span>
+      <span class="logo-placeholder">IASD</span>
+    </div>
+    <button class="hdr-print" onclick="window.print()">Imprimir</button>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <ul class="nav-links">
+      <li><a href="#objetivo">Objetivo</a></li>
+      <li><a href="#indicaciones">Indicaciones</a></li>
+      <li><a href="#inicio-guion">Inicio</a></li>
+      <li><a href="#datos">Datos</a></li>
+      <li><a href="#inicial">Entrevista Inicial</a></li>
+      <li><a href="#final">Entrevista Final</a></li>
+      <li><a href="#analisis">Análisis</a></li>
+      <li><a href="#calidad">Calidad</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero-e">
+  <div class="he-bg"></div>
+  <div class="he-content">
+    <p class="he-tag">Instrumento de investigación cualitativa</p>
+    <h1 class="he-title">Entrevista <em>Semiestructurada</em><br>a Padres</h1>
+    <p class="he-sub">Proyecto: Todo comienza en casa · Antes y después del programa</p>
+    <div class="he-badges">
+      <span class="he-badge">👨‍👩‍👧 Padres y tutores</span>
+      <span class="he-badge">📋 29 preguntas · 12 dimensiones</span>
+      <span class="he-badge">⏱ 20–25 minutos</span>
+      <span class="he-badge">🔒 Confidencial</span>
+    </div>
+  </div>
+</section>
+
+<!-- OBJETIVO -->
+<section class="section" id="objetivo">
+  <div class="container">
+    <div class="reveal">
+      <p class="s-tag">Propósito del instrumento</p>
+      <h2 class="s-title">Objetivo</h2>
+      <p class="s-intro">Explorar las prácticas, percepciones, barreras y necesidades de los padres en el acompañamiento del culto personal de sus hijos de 8 a 9 años, considerando el uso de la Biblia ilustrada, la Lección de Escuela Sabática Primarios y el Pasaporte con Jesús.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INDICACIONES -->
+<section class="section section-alt" id="indicaciones">
+  <div class="container">
+    <div class="reveal">
+      <p class="s-tag">Para el entrevistador</p>
+      <h2 class="s-title">Indicaciones</h2>
+      <div class="guide-card">
+        <p class="s-intro">La entrevista debe aplicarse a la madre, padre o tutor principal del niño. Debe realizarse en un ambiente tranquilo, privado y respetuoso.</p>
+        <div class="guide-row">
+          <div class="guide-item"><strong>Aplicar a</strong>Madre, padre o tutor principal del niño</div>
+          <div class="guide-item"><strong>Ambiente</strong>Tranquilo, privado y respetuoso</div>
+          <div class="guide-item"><strong>Duración</strong>20 a 25 minutos aproximadamente</div>
+        </div>
+        <div style="margin-top:1rem;padding:1rem;background:var(--gold-p);border-radius:8px">
+          <p style="font-size:.9rem;color:var(--text-l);font-style:italic">⚠️ Esta entrevista <strong>no es</strong> una evaluación espiritual, <strong>no es</strong> consejería y <strong>no es</strong> un examen. Su propósito es comprender la experiencia real de la familia.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:2rem">
+      <h3 style="font-size:1rem;color:var(--navy);margin-bottom:1rem">Reglas para el entrevistador</h3>
+      <div class="rules-grid">
+        <div class="rules-do">
+          <p class="rules-head">✓ El entrevistador debe</p>
+          <ul class="rules-list">
+            <li>Escuchar con atención</li>
+            <li>No juzgar</li>
+            <li>No corregir</li>
+            <li>No aconsejar durante la entrevista</li>
+            <li>No presionar respuestas</li>
+            <li>No sugerir lo que el padre "debería" responder</li>
+            <li>Usar repreguntas solo para aclarar o profundizar</li>
+          </ul>
+        </div>
+        <div class="rules-dont">
+          <p class="rules-head">✗ Frases que deben evitarse</p>
+          <ul class="rules-list">
+            <li>"Eso está mal."</li>
+            <li>"Usted debería hacerlo así."</li>
+            <li>"Pero eso no es correcto."</li>
+            <li>"Otros padres sí lo hacen."</li>
+            <li>"Su hijo debería orar más."</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phrases-grid" style="margin-top:1rem">
+        <div class="ph-box-ok">
+          <p class="ph-box-head">✓ Frases permitidas</p>
+          <ul class="ph-list">
+            <li>"Cuénteme un poco más."</li>
+            <li>"¿Podría darme un ejemplo?"</li>
+            <li>"¿Cómo ocurrió eso?"</li>
+            <li>"¿Qué hizo usted en ese momento?"</li>
+            <li>"¿Qué cree que ayudó?"</li>
+            <li>"¿Qué cree que dificultó?"</li>
+          </ul>
+        </div>
+        <div class="ph-box-no">
+          <p class="ph-box-head">✗ No usar</p>
+          <ul class="ph-list">
+            <li>"Eso no está bien."</li>
+            <li>"Debería hacer más."</li>
+            <li>"Los demás padres..."</li>
+            <li>"Su hijo necesita..."</li>
+            <li>"La Biblia dice que..."</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUION DE INICIO -->
+<section class="section" id="inicio-guion">
+  <div class="container">
+    <div class="reveal">
+      <p class="s-tag">Apertura de la entrevista</p>
+      <h2 class="s-title">Guion de inicio</h2>
+      <div class="script-box">
+        <p class="script-text">"Muchas gracias por participar. Esta entrevista busca conocer cómo las familias acompañan la vida espiritual de sus hijos y cómo podemos mejorar el programa 'Todo comienza en casa'. No hay respuestas buenas o malas. Lo importante es conocer su experiencia real. Sus respuestas serán tratadas con respeto y confidencialidad."</p>
+        <div class="script-permission">
+          <div class="script-perm-item"><strong>Solicitar permiso para notas</strong>"¿Autoriza que tomemos notas durante la entrevista?"</div>
+          <div class="script-perm-item"><strong>Si se desea grabar</strong>"¿Autoriza que esta entrevista sea grabada solo para fines de análisis del proyecto?"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATOS GENERALES -->
+<section class="section section-alt" id="datos">
+  <div class="container">
+    <div class="reveal">
+      <p class="s-tag">Identificación</p>
+      <h2 class="s-title">Datos generales</h2>
+      <div class="datos-grid">
+        <div class="dato-field">
+          <label>1. Código del participante</label>
+          <div class="dato-line"></div>
+        </div>
+        <div class="dato-field">
+          <label>2. Fecha</label>
+          <div class="dato-line"></div>
+        </div>
+        <div class="dato-field">
+          <label>3. Entrevistador</label>
+          <div class="dato-line"></div>
+        </div>
+        <div class="dato-field">
+          <label>4. Relación con el niño</label>
+          <div class="dato-options">
+            <span class="dato-opt">☐ Madre</span>
+            <span class="dato-opt">☐ Padre</span>
+            <span class="dato-opt">☐ Tutor</span>
+            <span class="dato-opt wide">☐ Otro: _____________</span>
+          </div>
+        </div>
+        <div class="dato-field">
+          <label>5. Edad del niño</label>
+          <div class="dato-options">
+            <span class="dato-opt">☐ 8 años</span>
+            <span class="dato-opt">☐ 9 años</span>
+          </div>
+        </div>
+        <div class="dato-field">
+          <label>6. ¿El niño asiste a Escuela Sabática?</label>
+          <div class="dato-options">
+            <span class="dato-opt">☐ Sí</span>
+            <span class="dato-opt">☐ No</span>
+            <span class="dato-opt">☐ A veces</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENTREVISTA INICIAL -->
+<section class="section" id="inicial">
+  <div class="container">
+    <div class="reveal">
+      <p class="s-tag">Aplicación antes del programa</p>
+      <h2 class="s-title">Entrevista Inicial</h2>
+      <div class="interview-intro">
+        <p>Esta sección se aplica <strong>antes de iniciar el programa</strong>. Contiene 18 preguntas organizadas en 7 dimensiones. Cada dimensión incluye repreguntas para profundizar cuando sea necesario.</p>
+      </div>
+    </div>
+
+    <div class="dim-acc reveal">
+
+      <!-- DIM 1 -->
+      <div class="dim-item">
+        <div class="dim-head" onclick="toggleDim(this)">
+          <div class="dim-num">1</div>
+          <span class="dim-title">Vida espiritual familiar</span>
+          <span class="dim-count">2 preguntas</span>
+          <div class="dim-tog">▾</div>
+        </div>
+        <div class="dim-body">
+          <div class="q-list">
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">1</div>
+                <p class="q-text">¿Cómo describiría actualmente la vida espiritual de su familia?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Qué prácticas espirituales realizan en casa?</li>
+                  <li>¿Con qué frecuencia oran, leen la Biblia o hacen culto familiar?</li>
+                  <li>¿Quién suele iniciar esos momentos?</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">2</div>
+                <p class="q-text">¿Cómo se conversa sobre Dios en su hogar durante la semana?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Su hijo hace preguntas sobre Dios, la Biblia o la iglesia?</li>
+                  <li>¿En qué momentos suelen hablar de temas espirituales?</li>
+                  <li>¿Cómo responde usted cuando su hijo pregunta algo espiritual?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIM 2 -->
+      <div class="dim-item">
+        <div class="dim-head" onclick="toggleDim(this)">
+          <div class="dim-num">2</div>
+          <span class="dim-title">Acompañamiento espiritual de los padres</span>
+          <span class="dim-count">3 preguntas</span>
+          <div class="dim-tog">▾</div>
+        </div>
+        <div class="dim-body">
+          <div class="q-list">
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">3</div>
+                <p class="q-text">¿Cómo acompaña actualmente a su hijo en su vida espiritual?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Ora con su hijo?</li>
+                  <li>¿Lee la Biblia o alguna historia bíblica con él?</li>
+                  <li>¿Lo ayuda con la Lección de Escuela Sabática Primarios?</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">4</div>
+                <p class="q-text">¿Qué cree que su hijo aprende al observar su ejemplo espiritual?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Su hijo lo ve orar?</li>
+                  <li>¿Su hijo lo ve leer la Biblia o estudiar la lección?</li>
+                  <li>¿Qué práctica espiritual le gustaría modelar mejor?</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">5</div>
+                <p class="q-text">¿Qué dificultades encuentra para acompañar espiritualmente a su hijo?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Falta de tiempo?</li>
+                  <li>¿Cansancio?</li>
+                  <li>¿Uso de pantallas?</li>
+                  <li>¿Falta de hábito?</li>
+                  <li>¿No saber cómo hacerlo?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIM 3 -->
+      <div class="dim-item">
+        <div class="dim-head" onclick="toggleDim(this)">
+          <div class="dim-num">3</div>
+          <span class="dim-title">Relación del niño con la Biblia y la oración</span>
+          <span class="dim-count">3 preguntas</span>
+          <div class="dim-tog">▾</div>
+        </div>
+        <div class="dim-body">
+          <div class="q-list">
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">6</div>
+                <p class="q-text">¿Cómo describiría la relación actual de su hijo con la Biblia o las historias bíblicas?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Muestra interés?</li>
+                  <li>¿Le gusta escuchar historias bíblicas?</li>
+                  <li>¿Lee por iniciativa propia?</li>
+                  <li>¿Necesita ayuda para comprender?</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">7</div>
+                <p class="q-text">¿Cómo describiría la forma en que su hijo ora?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Ora con sus propias palabras?</li>
+                  <li>¿Repite oraciones aprendidas?</li>
+                  <li>¿Le gusta orar?</li>
+                  <li>¿Por quién suele orar?</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">8</div>
+                <p class="q-text">¿Qué señales le indicarían que su hijo está desarrollando una relación personal con Jesús?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Interés por la Biblia?</li>
+                  <li>¿Oración espontánea?</li>
+                  <li>¿Deseo de ayudar?</li>
+                  <li>¿Comentarios sobre Jesús?</li>
+                  <li>¿Cambios en su conducta?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIM 4 -->
+      <div class="dim-item">
+        <div class="dim-head" onclick="toggleDim(this)">
+          <div class="dim-num">4</div>
+          <span class="dim-title">Culto personal infantil</span>
+          <span class="dim-count">3 preguntas</span>
+          <div class="dim-tog">▾</div>
+        </div>
+        <div class="dim-body">
+          <div class="q-list">
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">9</div>
+                <p class="q-text">¿Qué entiende usted por culto personal infantil?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Cómo cree que debería ser para un niño de 8 a 9 años?</li>
+                  <li>¿Cuánto tiempo debería durar?</li>
+                  <li>¿Qué elementos debería incluir?</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">10</div>
+                <p class="q-text">¿Qué tan preparado se siente para enseñar a su hijo a realizar su culto personal?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Qué sabe hacer bien?</li>
+                  <li>¿En qué necesita orientación?</li>
+                  <li>¿Qué apoyo le gustaría recibir?</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">11</div>
+                <p class="q-text">¿Qué cree que podría motivar a su hijo a realizar su culto personal?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Historias ilustradas?</li>
+                  <li>¿Acompañamiento de los padres?</li>
+                  <li>¿Stickers?</li>
+                  <li>¿Pasaporte con Jesús?</li>
+                  <li>¿Desafíos espirituales?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIM 5 -->
+      <div class="dim-item">
+        <div class="dim-head" onclick="toggleDim(this)">
+          <div class="dim-num">5</div>
+          <span class="dim-title">Materiales del programa</span>
+          <span class="dim-count">3 preguntas</span>
+          <div class="dim-tog">▾</div>
+        </div>
+        <div class="dim-body">
+          <div class="q-list">
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">12</div>
+                <p class="q-text">¿Qué opinión tiene sobre usar una Biblia ilustrada para iniciar el culto personal de su hijo?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Cree que ayudaría a comprender mejor?</li>
+                  <li>¿Cree que despertaría interés?</li>
+                  <li>¿Qué dificultad podría presentarse?</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">13</div>
+                <p class="q-text">¿Qué opinión tiene sobre integrar la Lección de Escuela Sabática Primarios en el culto personal?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Su hijo usa actualmente la lección?</li>
+                  <li>¿Necesita ayuda para comprenderla?</li>
+                  <li>¿Cree que puede ayudar a aplicar la enseñanza bíblica?</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">14</div>
+                <p class="q-text">¿Qué piensa sobre el uso del Pasaporte con Jesús y stickers como forma de seguimiento?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Cree que motivaría a su hijo?</li>
+                  <li>¿Cómo evitaría que se convierta solo en un premio?</li>
+                  <li>¿Qué tipo de stickers podrían tener más significado espiritual?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIM 6 -->
+      <div class="dim-item">
+        <div class="dim-head" onclick="toggleDim(this)">
+          <div class="dim-num">6</div>
+          <span class="dim-title">Barreras y facilitadores</span>
+          <span class="dim-count">2 preguntas</span>
+          <div class="dim-tog">▾</div>
+        </div>
+        <div class="dim-body">
+          <div class="q-list">
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">15</div>
+                <p class="q-text">¿Qué factores podrían dificultar que su hijo mantenga el culto personal durante diez semanas?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>Horarios.</li>
+                  <li>Tareas escolares.</li>
+                  <li>Cansancio.</li>
+                  <li>Pantallas.</li>
+                  <li>Falta de acompañamiento.</li>
+                  <li>Desinterés.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">16</div>
+                <p class="q-text">¿Qué factores podrían ayudar a que su hijo sea constante en su culto personal?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>Rutina fija.</li>
+                  <li>Acompañamiento de los padres.</li>
+                  <li>Materiales atractivos.</li>
+                  <li>Apoyo de la iglesia.</li>
+                  <li>Motivación de otros niños.</li>
+                  <li>Recordatorios visuales.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIM 7 -->
+      <div class="dim-item">
+        <div class="dim-head" onclick="toggleDim(this)">
+          <div class="dim-num">7</div>
+          <span class="dim-title">Expectativas</span>
+          <span class="dim-count">2 preguntas</span>
+          <div class="dim-tog">▾</div>
+        </div>
+        <div class="dim-body">
+          <div class="q-list">
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">17</div>
+                <p class="q-text">¿Qué espera que su hijo logre al finalizar las diez semanas?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Mayor interés por la Biblia?</li>
+                  <li>¿Más oración?</li>
+                  <li>¿Mayor autonomía?</li>
+                  <li>¿Mejor relación con Jesús?</li>
+                  <li>¿Mayor participación espiritual en casa?</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">18</div>
+                <p class="q-text">¿Qué espera aprender usted como padre/madre durante este programa?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Cómo acompañar mejor?</li>
+                  <li>¿Cómo motivar sin presionar?</li>
+                  <li>¿Cómo formar hábitos espirituales?</li>
+                  <li>¿Cómo conversar más sobre Dios?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /dim-acc inicial -->
+  </div>
+</section>
+
+<!-- ENTREVISTA FINAL -->
+<section class="section section-alt" id="final">
+  <div class="container">
+    <div class="reveal">
+      <p class="s-tag">Aplicación después de las diez semanas</p>
+      <h2 class="s-title">Entrevista Final</h2>
+      <div class="interview-intro">
+        <p>Esta sección se aplica <strong>después de completar las 10 semanas del programa</strong>. Contiene 11 preguntas organizadas en 5 dimensiones para evaluar cambios, impacto y sostenibilidad.</p>
+      </div>
+    </div>
+
+    <div class="dim-acc reveal">
+
+      <!-- DIM F1 -->
+      <div class="dim-item">
+        <div class="dim-head" onclick="toggleDim(this)">
+          <div class="dim-num">1</div>
+          <span class="dim-title">Cambios observados</span>
+          <span class="dim-count">2 preguntas</span>
+          <div class="dim-tog">▾</div>
+        </div>
+        <div class="dim-body">
+          <div class="q-list">
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">1</div>
+                <p class="q-text">¿Qué cambios observó en su hijo durante el programa?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Cambios en la oración?</li>
+                  <li>¿Cambios en la lectura bíblica?</li>
+                  <li>¿Mayor interés por Jesús?</li>
+                  <li>¿Mayor autonomía?</li>
+                  <li>¿Cambios en su conducta diaria?</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">2</div>
+                <p class="q-text">¿Qué cambios observó en la dinámica espiritual de su familia?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Oraron más juntos?</li>
+                  <li>¿Conversaron más sobre Dios?</li>
+                  <li>¿Hubo mayor participación espiritual en casa?</li>
+                  <li>¿Se fortaleció el vínculo con su hijo?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIM F2 -->
+      <div class="dim-item">
+        <div class="dim-head" onclick="toggleDim(this)">
+          <div class="dim-num">2</div>
+          <span class="dim-title">Experiencia con los materiales</span>
+          <span class="dim-count">3 preguntas</span>
+          <div class="dim-tog">▾</div>
+        </div>
+        <div class="dim-body">
+          <div class="q-list">
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">3</div>
+                <p class="q-text">¿Cómo fue la experiencia de su hijo usando la Biblia ilustrada?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Le interesaron las historias?</li>
+                  <li>¿Comprendió mejor con las imágenes?</li>
+                  <li>¿Qué dificultades aparecieron?</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">4</div>
+                <p class="q-text">¿Cómo fue la experiencia de su hijo usando la Lección de Escuela Sabática Primarios?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿La comprendió?</li>
+                  <li>¿Necesitó ayuda?</li>
+                  <li>¿Le ayudó a aplicar la enseñanza bíblica?</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">5</div>
+                <p class="q-text">¿Cómo funcionó el Pasaporte con Jesús y el sistema de stickers?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Motivó al niño?</li>
+                  <li>¿Ayudó a mantener la constancia?</li>
+                  <li>¿Se enfocó en Jesús o solo en completar stickers?</li>
+                  <li>¿Qué mejoraría?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIM F3 -->
+      <div class="dim-item">
+        <div class="dim-head" onclick="toggleDim(this)">
+          <div class="dim-num">3</div>
+          <span class="dim-title">Acompañamiento parental</span>
+          <span class="dim-count">2 preguntas</span>
+          <div class="dim-tog">▾</div>
+        </div>
+        <div class="dim-body">
+          <div class="q-list">
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">6</div>
+                <p class="q-text">¿Cómo fue su experiencia acompañando el culto personal de su hijo?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Qué fue fácil?</li>
+                  <li>¿Qué fue difícil?</li>
+                  <li>¿Qué aprendió como padre/madre?</li>
+                  <li>¿Qué haría diferente?</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">7</div>
+                <p class="q-text">¿En qué momento sintió que su hijo podía hacer más cosas por sí mismo?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Empezó a buscar sus materiales?</li>
+                  <li>¿Oró con más libertad?</li>
+                  <li>¿Leyó con más independencia?</li>
+                  <li>¿Eligió sus stickers con sentido espiritual?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIM F4 -->
+      <div class="dim-item">
+        <div class="dim-head" onclick="toggleDim(this)">
+          <div class="dim-num">4</div>
+          <span class="dim-title">Barreras y facilitadores reales</span>
+          <span class="dim-count">2 preguntas</span>
+          <div class="dim-tog">▾</div>
+        </div>
+        <div class="dim-body">
+          <div class="q-list">
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">8</div>
+                <p class="q-text">¿Qué dificultades aparecieron durante el programa?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>Tiempo.</li>
+                  <li>Cansancio.</li>
+                  <li>Olvido.</li>
+                  <li>Pantallas.</li>
+                  <li>Falta de interés.</li>
+                  <li>Falta de acompañamiento.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">9</div>
+                <p class="q-text">¿Qué ayudó más a que su hijo continuara con el culto personal?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>Rutina.</li>
+                  <li>Materiales.</li>
+                  <li>Acompañamiento.</li>
+                  <li>Reuniones semanales.</li>
+                  <li>Motivación de otros niños.</li>
+                  <li>Pasaporte con Jesús.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIM F5 -->
+      <div class="dim-item">
+        <div class="dim-head" onclick="toggleDim(this)">
+          <div class="dim-num">5</div>
+          <span class="dim-title">Sostenibilidad</span>
+          <span class="dim-count">2 preguntas</span>
+          <div class="dim-tog">▾</div>
+        </div>
+        <div class="dim-body">
+          <div class="q-list">
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">10</div>
+                <p class="q-text">¿Cree que su hijo podría continuar realizando su culto personal después del programa?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>¿Qué necesitaría para continuar?</li>
+                  <li>¿Qué apoyo familiar requiere?</li>
+                  <li>¿Qué apoyo de la iglesia sería útil?</li>
+                </ul>
+              </div>
+            </div>
+            <div class="q-card">
+              <div class="q-head">
+                <div class="q-num">11</div>
+                <p class="q-text">¿Qué cambios haría al programa para una próxima aplicación?</p>
+              </div>
+              <div class="q-body">
+                <p class="q-body-label">Repreguntas posibles</p>
+                <ul class="q-reps">
+                  <li>Duración.</li>
+                  <li>Materiales.</li>
+                  <li>Capacitación de padres.</li>
+                  <li>Reuniones.</li>
+                  <li>Seguimiento.</li>
+                  <li>Actividades para niños.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /dim-acc final -->
+
+    <!-- PREGUNTA FINAL ABIERTA -->
+    <div class="reveal" style="margin-top:2rem">
+      <h3 style="font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem">Pregunta final abierta</h3>
+      <div class="pullquote-final">
+        <p>¿Hay algo más que quisiera compartir sobre la experiencia espiritual de su hijo o sobre el programa <em>"Todo comienza en casa"</em>?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRO POSTERIOR -->
+<section class="section" id="registro">
+  <div class="container">
+    <div class="reveal">
+      <p class="s-tag">Después de la entrevista</p>
+      <h2 class="s-title">Registro posterior del entrevistador</h2>
+      <p class="s-intro">Completar esta ficha breve al finalizar cada entrevista.</p>
+      <div class="registro-card">
+        <h3>Síntesis del entrevistador</h3>
+        <div class="reg-fields">
+          <div class="reg-field"><label>1. Tema principal mencionado por el padre/madre:</label><div class="reg-line"></div><div class="reg-line"></div></div>
+          <div class="reg-field"><label>2. Principal fortaleza familiar observada:</label><div class="reg-line"></div><div class="reg-line"></div></div>
+          <div class="reg-field"><label>3. Principal dificultad identificada:</label><div class="reg-line"></div><div class="reg-line"></div></div>
+          <div class="reg-field"><label>4. Necesidad de apoyo detectada:</label><div class="reg-line"></div><div class="reg-line"></div></div>
+          <div class="reg-field"><label>5. Comentario textual relevante (cita directa del entrevistado):</label><div class="reg-line"></div><div class="reg-line"></div><div class="reg-line"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EJES DE ANÁLISIS -->
+<section class="section section-alt" id="analisis">
+  <div class="container">
+    <div class="reveal">
+      <p class="s-tag">Metodología de análisis</p>
+      <h2 class="s-title">Ejes de análisis cualitativo</h2>
+      <p class="s-intro">Las respuestas serán analizadas según los siguientes ejes temáticos.</p>
+      <div class="ejes-grid">
+        <div class="eje-item"><div class="eje-n">1</div><p class="eje-text">Modelamiento espiritual parental</p></div>
+        <div class="eje-item"><div class="eje-n">2</div><p class="eje-text">Rutinas devocionales en el hogar</p></div>
+        <div class="eje-item"><div class="eje-n">3</div><p class="eje-text">Acompañamiento familiar del culto personal</p></div>
+        <div class="eje-item"><div class="eje-n">4</div><p class="eje-text">Relación del niño con la Biblia y la oración</p></div>
+        <div class="eje-item"><div class="eje-n">5</div><p class="eje-text">Uso de Biblia ilustrada y Lección de Escuela Sabática Primarios</p></div>
+        <div class="eje-item"><div class="eje-n">6</div><p class="eje-text">Motivación mediante Pasaporte con Jesús y stickers</p></div>
+        <div class="eje-item"><div class="eje-n">7</div><p class="eje-text">Barreras para la constancia</p></div>
+        <div class="eje-item"><div class="eje-n">8</div><p class="eje-text">Facilitadores del hábito devocional</p></div>
+        <div class="eje-item"><div class="eje-n">9</div><p class="eje-text">Autonomía espiritual progresiva del niño</p></div>
+        <div class="eje-item"><div class="eje-n">10</div><p class="eje-text">Sostenibilidad del culto personal después del programa</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CRITERIOS DE CALIDAD -->
+<section class="section" id="calidad">
+  <div class="container">
+    <div class="reveal">
+      <p class="s-tag">Estándares de aplicación</p>
+      <h2 class="s-title">Criterios de calidad</h2>
+      <p class="s-intro">Para asegurar una aplicación adecuada, todos los entrevistadores deben ser entrenados en los siguientes aspectos.</p>
+      <div class="cal-list">
+        <div class="cal-item"><div class="cal-n">1</div><p class="cal-text">Leer las preguntas con tono natural</p></div>
+        <div class="cal-item"><div class="cal-n">2</div><p class="cal-text">No cambiar el sentido de las preguntas</p></div>
+        <div class="cal-item"><div class="cal-n">3</div><p class="cal-text">Usar repreguntas solo para aclarar o profundizar</p></div>
+        <div class="cal-item"><div class="cal-n">4</div><p class="cal-text">No sugerir respuestas</p></div>
+        <div class="cal-item"><div class="cal-n">5</div><p class="cal-text">No corregir la experiencia espiritual del padre</p></div>
+        <div class="cal-item"><div class="cal-n">6</div><p class="cal-text">No predicar durante la entrevista</p></div>
+        <div class="cal-item"><div class="cal-n">7</div><p class="cal-text">Registrar frases textuales importantes</p></div>
+        <div class="cal-item"><div class="cal-n">8</div><p class="cal-text">Mantener confidencialidad</p></div>
+        <div class="cal-item"><div class="cal-n">9</div><p class="cal-text">Respetar silencios</p></div>
+        <div class="cal-item"><div class="cal-n">10</div><p class="cal-text">Cerrar siempre agradeciendo</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENFASIS CENTRAL -->
+<section class="section section-alt" id="enfasis">
+  <div class="container">
+    <div class="reveal">
+      <p class="s-tag">Propósito fundamental</p>
+      <h2 class="s-title">Énfasis central del instrumento</h2>
+      <div class="enfasis-box">
+        <h3>El enfoque de esta entrevista</h3>
+        <p class="enfasis-lead">El énfasis de esta entrevista <strong>no es medir</strong> si los padres son "buenos" o "malos" espiritualmente.</p>
+        <p style="font-size:.85rem;color:rgba(255,255,255,.7);margin-bottom:1.25rem">El énfasis es <em>comprender:</em></p>
+        <div class="enfasis-items">
+          <div class="enfasis-item">cómo acompañan a sus hijos</div>
+          <div class="enfasis-item">qué barreras enfrentan</div>
+          <div class="enfasis-item">qué recursos necesitan</div>
+          <div class="enfasis-item">cómo responden los niños</div>
+          <div class="enfasis-item">qué condiciones ayudan a formar el culto personal</div>
+          <div class="enfasis-item">cómo puede fortalecerse el discipulado infantil desde el hogar</div>
+        </div>
+        <p class="enfasis-footer">Por ello, la entrevista debe aplicarse con sensibilidad, respeto y enfoque formativo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Entrevista Semiestructurada a Padres · Proyecto <em>Todo comienza en casa</em></p>
+  <p style="margin-top:.4rem">Pr. Charmin Morales García · Universidad Peruana Unión · Iglesia Adventista del Séptimo Día</p>
+  <p style="margin-top:.4rem"><a href="index.html">← Volver al programa</a></p>
+</footer>
+
+<script>
+function toggleDim(head) {
+  const item = head.closest('.dim-item');
+  const wasOpen = item.classList.contains('open');
+  item.classList.toggle('open', !wasOpen);
+}
+
+// Reveal on scroll
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } });
+}, { threshold: 0.01 });
+revealEls.forEach(el => io.observe(el));
+setTimeout(() => { revealEls.forEach(el => { const r = el.getBoundingClientRect(); if(r.top < window.innerHeight) el.classList.add('vis'); }); }, 300);
+
+// Smooth nav scroll
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target) { e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+</script>
+</body>
+</html>
